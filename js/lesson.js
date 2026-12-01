@@ -141,14 +141,18 @@
     d.className = 'lesson';
     document.body.appendChild(d);
 
+    // 0章(circuit-intro.js)のカードがあれば、先頭に入れる
+    const ALL = (window.INTRO_CARDS || []).concat(CARDS);
+
     function draw(){
-      const c = CARDS[state.i];
-      const last = state.i === CARDS.length - 1;
+      const c = ALL[state.i];
+      const last = state.i === ALL.length - 1;
+      const no = c.no || `基礎講座 ${state.i + 1 - (ALL.length - CARDS.length)}/${CARDS.length}`;
       d.innerHTML = `<div class="lcard">`
-        + `<div class="lhead"><span class="lno">基礎講座 ${state.i + 1}/${CARDS.length}</span><button type="button" class="lskip" data-lgo="skip">とばす</button></div>`
+        + `<div class="lhead"><span class="lno">${no}</span><button type="button" class="lskip" data-lgo="skip">とばす</button></div>`
         + `<h2>${c.title}</h2>`
         + `<div class="lbody">${c.body(state)}</div>`
-        + `<div class="ldots">${CARDS.map((_, k)=>`<i class="${k === state.i ? 'on' : ''}"></i>`).join('')}</div>`
+        + `<div class="ldots">${ALL.map((_, k)=>`<i class="${k === state.i ? 'on' : ''}"></i>`).join('')}</div>`
         + `<div class="lacts">${state.i > 0 ? '<button type="button" class="btn" data-lgo="back">もどる</button>' : '<span></span>'}`
         + `<button type="button" class="btn primary" data-lgo="next">${last ? (onDone ? 'チュートリアルへ' : 'おわる') : 'つぎへ'}</button></div>`
         + '</div>';
@@ -182,7 +186,7 @@
         state.i = Math.max(0, state.i - 1);
       }
       if(go === 'next'){
-        if(state.i === CARDS.length - 1){
+        if(state.i === ALL.length - 1){
           close();
           return;
         }

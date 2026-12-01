@@ -103,10 +103,21 @@
     }
   };
 
+  /* ---------- ピンチで拡大・縮小しない ----------
+     iPhone の Safari は viewport の指定を無視するので、2本指の操作も止める */
+  document.addEventListener('gesturestart', e=>e.preventDefault());
+  document.addEventListener('touchmove', e=>{
+    if(e.touches && e.touches.length > 1){
+      e.preventDefault();
+    }
+  }, {passive:false});
+
   /* ---------- 見た目 ---------- */
 
   const css = document.createElement('style');
   css.textContent = [
+    // ダブルタップでの拡大もしない
+    'html,body{touch-action:manipulation}',
     // 依頼:たたんでいる間は、頭の2行とボタンだけ
     '.mission:not(.mopen) .mmore-i{display:none}',
     '.mission .mtoggle{display:inline-block;margin-top:3px;border:0;background:none;color:#2c63c2;font-size:12px;font-weight:800;padding:2px 0;cursor:pointer;text-decoration:underline}',
