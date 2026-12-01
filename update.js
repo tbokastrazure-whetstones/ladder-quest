@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v39';
-  const NOTES = '新しいステージ3つ(遅れて止まるコンベア・範囲で比べる・数字スイッチの秒数)';
+  const APP_VER = 'v42';
+  const NOTES = 'はじめての人向け:0章「スイッチと電球」、なぞって置ける見本、依頼の絵カード、用語に身近なたとえ';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
