@@ -4545,7 +4545,7 @@ function boot(){
    2026-11-24 から、新しく書く部分は js/ フォルダに分けて置く(1ファイルを数百行までにするため)。
    作業用の ladder_game.html から開いたときは ladder-app/js/ を、公開版(index.html)では js/ を読む */
 const JS_BASE = /ladder_game\.html$/i.test(location.pathname) ? 'ladder-app/js/' : 'js/';
-const EXTRA_JS = ['ext-instr.js', 'area6.js', 'demo.js', 'mission.js', 'mem.js', 'mobile.js', 'lesson.js', 'pin.js', 'practice.js', 'usability.js', 'bridge.js', 'story.js', 'wrap.js', 'num-instr.js', 'num-panel.js', 'area7.js', 'chara.js', 'mitsu.js', 'mode.js', 'ux.js', 'stages2.js', 'stages3.js', 'num-ops.js', 'area8.js', 'area8-boss.js', 'circuit-intro.js', 'beginner.js', 'terms-like.js', 'update.js', 'bgm-tracks.js', 'bgm.js', 'title-sky.js', 'area-art.js'];
+const EXTRA_JS = ['ext-instr.js', 'area6.js', 'demo.js', 'mission.js', 'mem.js', 'mobile.js', 'lesson.js', 'pin.js', 'practice.js', 'usability.js', 'bridge.js', 'story.js', 'wrap.js', 'num-instr.js', 'num-panel.js', 'area7.js', 'chara.js', 'mitsu.js', 'mode.js', 'ux.js', 'stages2.js', 'stages3.js', 'num-ops.js', 'area8.js', 'area8-boss.js', 'area9.js', 'area9-boss.js','circuit-intro.js', 'beginner.js', 'terms-like.js', 'update.js', 'bgm-tracks.js', 'bgm.js', 'title-sky.js', 'area-art.js'];
 
 function loadScript(src){
   return new Promise(resolve=>{
