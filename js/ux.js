@@ -103,6 +103,18 @@
     }
   };
 
+  /* ---------- ラングはどのステージでも 256 本まで足せる(内部リレーの上限とそろえる) ----------
+     ステージごとの上限(2〜3本など)だと、自分なりの組み方ができないため */
+  const MAX_RUNGS = 256;
+  const basePrep = prep;
+  prep = function(st){
+    const P = basePrep(st);
+    if(P && P.maxRungs < MAX_RUNGS){
+      P.maxRungs = MAX_RUNGS;
+    }
+    return P;
+  };
+
   /* ---------- ピンチで拡大・縮小しない ----------
      iPhone の Safari は viewport の指定を無視するので、2本指の操作も止める */
   document.addEventListener('gesturestart', e=>e.preventDefault());
@@ -116,8 +128,8 @@
 
   const css = document.createElement('style');
   css.textContent = [
-    // ダブルタップでの拡大もしない
-    'html,body{touch-action:manipulation}',
+    // 指での拡大・縮小をしない(manipulation だとピンチの拡大が許されてしまうので、上下左右のスクロールだけ許す)
+    'html,body{touch-action:pan-x pan-y}',
     // 依頼:たたんでいる間は、頭の2行とボタンだけ
     '.mission:not(.mopen) .mmore-i{display:none}',
     '.mission .mtoggle{display:inline-block;margin-top:3px;border:0;background:none;color:#2c63c2;font-size:12px;font-weight:800;padding:2px 0;cursor:pointer;text-decoration:underline}',

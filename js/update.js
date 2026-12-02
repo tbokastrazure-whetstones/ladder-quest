@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v41';
-  const NOTES = 'はじめての人向け:0章「スイッチと電球」、なぞって置ける見本、依頼の絵カード';
+  const APP_VER = 'v43';
+  const NOTES = 'ラングと内部リレーを、どのステージでも256まで足せるように。指での拡大・縮小を止め、BGM ははじめ OFF にしました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){

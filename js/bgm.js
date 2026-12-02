@@ -18,7 +18,9 @@
   const AHEAD = 0.12;
   const TICK_MS = 25;
 
-  const KEY_ON = 'ladderQuest_bgm';
+  // 作った音の BGM は安っぽいとの声があり、はじめは OFF にした(録音の曲を入れたら ON にする)
+  const KEY_ON = 'ladderQuest_bgm2';
+  const DEFAULT_ON = 'off';
   const KEY_LV = 'ladderQuest_bgmLevel';
 
   function load(k, d){
@@ -46,7 +48,7 @@
     audio:null,
 
     on(){
-      return load(KEY_ON, 'on') !== 'off';
+      return load(KEY_ON, DEFAULT_ON) !== 'off';
     },
     level(){
       return load(KEY_LV, 'm');
