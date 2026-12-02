@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v42';
-  const NOTES = 'はじめての人向け:0章「スイッチと電球」、なぞって置ける見本、依頼の絵カード、用語に身近なたとえ';
+  const APP_VER = 'v45';
+  const NOTES = '島を押したときの一覧に、その島の絵が大きく出るようになりました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
