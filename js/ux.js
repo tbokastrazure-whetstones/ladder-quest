@@ -115,6 +115,95 @@
     return P;
   };
 
+  /* ---------- 箱の形の出力(タイマ・カウンタ・MOV など)の名前が上で切れないようにする ----------
+     箱の名前(OUT T0 K30 など)は箱の上に書くので、1行目だと絵の上の端からはみ出す。
+     そのラングだけ、絵の上に 10 の余白を足す。 */
+  const TOP_PAD = 10;
+  const baseRungSVG = rungSVG;
+  rungSVG = function(rg, ri, st, opt){
+    const s = baseRungSVG(rg, ri, st, opt);
+    if(!rg.out || rg.out.t === 'COIL'){
+      return s;
+    }
+    return s.replace(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/, (m, w, h)=>{
+      const nh = Number(h) + TOP_PAD;
+      return `viewBox="0 -${TOP_PAD} ${w} ${nh}"`;
+    });
+  };
+
+  /* ---------- ラングの上の「通電中 → …」:MOV・計算・RST でも正しい文にする ----------
+     もとはコイル・タイマ以外をすべて「カウンタに1回数える信号」と書いていた */
+  const KEEP_STATUS = ['COIL', 'TON', 'TOF', 'CTU', 'CTD'];
+  const OP_WORD = {BCD:'表示用に変換', ADD:'足し算', SUB:'引き算', MUL:'掛け算', DIV:'割り算'};
+
+  const baseRungStatusHTML = rungStatusHTML;
+  rungStatusHTML = function(rg, res, blk){
+    const o = rg.out;
+    // カウンタの RST コイル(C0 RST)は「C0 ON」ではなく「C0 を 0 に戻す」
+    if(res.power && o && o.t === 'COIL' && o.m === 'R' && /^C\d+$/.test(o.a || '')){
+      return `${ic('check')} 通電中 → ${esc(o.a)} を 0 に戻す(RST)`;
+    }
+    if(!res.power || !o || KEEP_STATUS.includes(o.t)){
+      return baseRungStatusHTML(rg, res, blk);
+    }
+    let what = '命令を実行';
+    if(o.t === 'MOV'){
+      what = '数を転送(MOV)';
+    } else if(o.t === 'OP'){
+      const op = String(o.a).split(',')[0];
+      what = (OP_WORD[op] || '計算') + '(' + op + ')';
+    }
+    return `${ic('check')} 通電中 → ${what}`;
+  };
+
+  /* ---------- 比較・MOV・計算の箱の中の文字が、箱からはみ出さないようにする ----------
+     長い式(数字SW−C0の数→D1 など)は、箱の幅に合わせて文字の間を詰める */
+  const FIT_CLS = ['cmpt', 'movt'];
+
+  function fitBoxTexts(svg){
+    for(const cls of FIT_CLS){
+      for(const t of svg.querySelectorAll('text.' + cls)){
+        // 同じ高さにある、いちばん近い箱の幅を上限にする
+        const box = boxUnder(svg, t);
+        if(!box){
+          continue;
+        }
+        const room = Number(box.getAttribute('width')) - 8;
+        t.removeAttribute('textLength');
+        if(t.getComputedTextLength() > room){
+          t.setAttribute('textLength', room);
+          t.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        }
+      }
+    }
+  }
+
+  function boxUnder(svg, t){
+    const tx = Number(t.getAttribute('x'));
+    const ty = Number(t.getAttribute('y'));
+    for(const r of svg.querySelectorAll('rect.cmpbox, rect.box')){
+      const x = Number(r.getAttribute('x'));
+      const y = Number(r.getAttribute('y'));
+      const w = Number(r.getAttribute('width'));
+      const h = Number(r.getAttribute('height'));
+      if(tx > x && tx < x + w && ty > y && ty < y + h + 4){
+        return r;
+      }
+    }
+    return null;
+  }
+
+  // ラダー図が描かれるたびに(編集画面・模範解答など)合わせる
+  const fitObs = new MutationObserver(()=>{
+    requestAnimationFrame(()=>{
+      for(const svg of document.querySelectorAll('svg.rung-svg:not([data-fit])')){
+        svg.setAttribute('data-fit', '1');
+        fitBoxTexts(svg);
+      }
+    });
+  });
+  fitObs.observe(document.body, {childList:true, subtree:true});
+
   /* ---------- ピンチで拡大・縮小しない ----------
      iPhone の Safari は viewport の指定を無視するので、2本指の操作も止める */
   document.addEventListener('gesturestart', e=>e.preventDefault());

@@ -10,8 +10,10 @@
 (function(){
   'use strict';
 
-  const OPS = ['BCD', 'ADD', 'SUB'];
-  const OP_NAME = {BCD:'BCD(表示用に変換)', ADD:'ADD(足し算)', SUB:'SUB(引き算)'};
+  // MUL・DIV はエリア9から(DIV は割り切れない分を捨てる。0 で割るときは何もしない)
+  const OPS = ['BCD', 'ADD', 'SUB', 'MUL', 'DIV'];
+  const OP_NAME = {BCD:'BCD(表示用に変換)', ADD:'ADD(足し算)', SUB:'SUB(引き算)', MUL:'MUL(掛け算)', DIV:'DIV(割り算)'};
+  const OP_SIGN = {ADD:'+', SUB:'−', MUL:'×', DIV:'÷'};
 
   /* ---------- PLC ---------- */
 
@@ -41,7 +43,19 @@
     }
     const a = plc.val(w[1]);
     const b = plc.val(w[2]);
-    const v = op === 'ADD' ? a + b : a - b;
+    let v = 0;
+    if(op === 'ADD'){
+      v = a + b;
+    } else if(op === 'SUB'){
+      v = a - b;
+    } else if(op === 'MUL'){
+      v = a * b;
+    } else if(op === 'DIV'){
+      if(b === 0){
+        return;
+      }
+      v = Math.floor(a / b);
+    }
     plc.num[w[3]] = Math.max(0, Math.min(9999, v));
   }
 
@@ -64,7 +78,7 @@
     if(w[0] === 'BCD'){
       return W(w[1]) + '→' + W(w[2]);
     }
-    const sign = w[0] === 'ADD' ? '+' : '−';
+    const sign = OP_SIGN[w[0]];
     return W(w[1]) + sign + W(w[2]) + '→' + W(w[3]);
   }
 
@@ -154,6 +168,8 @@
   Object.assign(TERMS, {
     'BCD':{yomi:'びーしーでぃー', plain:'数を「10の位」「1の位」の4本ずつの信号に分けて表す形。7セグ表示や数字スイッチはこの形でやりとりする。', ex:'10 以上を表示するときは、BCD 命令で変えてから送る(三菱:BCD D0 K2Y20)。'},
     'ADD・SUB':{yomi:'あど・さぶ', plain:'足し算と引き算の命令。電気が届いている間、スキャンのたびに計算する。', ex:'1回だけ足すには、↑接点(押した瞬間だけ)で動かす。'},
+    'MUL・DIV':{yomi:'むる・でぃぶ', plain:'掛け算と割り算の命令。割り算は、割り切れない分(あまり)を捨てる。', ex:'三菱では MUL D0 K4 D2、DIV D0 K4 D2 のように書く。'},
+    '工程番号':{yomi:'こうていばんごう', plain:'今どの手順を動かしているかを、1つの数(D10 など)で覚えるやり方。内部リレーをたくさん使うより、順番の多い機械をすっきり書ける。', ex:'D10=1 なら左へ、D10=2 なら待つ、D10=3 なら右へ。終わったら次の番号を MOV で入れる。'},
   });
   TERM_RE = buildTermRe();
 })();

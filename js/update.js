@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v44';
-  const NOTES = '運び屋の谷・非常の砦・数値の港・港の検査場の島が、新しい絵になりました';
+  const APP_VER = 'v49';
+  const NOTES = 'エリア9に「2級の模擬:塗装ライン」(制限時間20分)を追加。工程の造船所の島が新しい絵になりました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
