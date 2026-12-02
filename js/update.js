@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v43';
-  const NOTES = 'ラングと内部リレーを、どのステージでも256まで足せるように。指での拡大・縮小を止め、BGM ははじめ OFF にしました';
+  const APP_VER = 'v44';
+  const NOTES = '運び屋の谷・非常の砦・数値の港・港の検査場の島が、新しい絵になりました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){

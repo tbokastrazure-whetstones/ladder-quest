@@ -2,7 +2,6 @@
    エリア8 港の検査場(2級:2けたの数と計算)
      8-1 2けたを表示する(BCD)/ 8-2 足していく(ADD と ↑接点)/ 8-3 残りを表示する(SUB)
      8-4 上限で止める(比較で足すのをやめる)/ 8-5 ボス:残り回数を表示する運搬船
-   島の絵は、届くまで今の島6を仮に使う。
    ========================================================================= */
 (function(){
   'use strict';
@@ -14,7 +13,7 @@
     color:'#0f7fa8',
     learn:'2けたの表示(BCD)、足し算(ADD)、引き算(SUB)、上限',
   });
-  ISLES[8] = Object.assign({}, ISLES[6]);
+  ISLES[8] = {img:'island8.webp', ar:640 / 462, lamp:[.5, .45]};
 
   const TR = {type:'trainer', map:DEV_TRAINER_MAP, pallet:{start:'right', travel:3000}};
   const ALWAYS = {a:'M8000', name:'M8000', desc:'常時ON'};
