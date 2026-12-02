@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v45';
-  const NOTES = '島を押したときの一覧に、その島の絵が大きく出るようになりました';
+  const APP_VER = 'v46';
+  const NOTES = '新しいエリア9「工程の造船所」(掛け算・割り算・工程番号)が開きました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
