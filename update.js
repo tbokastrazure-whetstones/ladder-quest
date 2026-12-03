@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v61';
-  const NOTES = '3級をクリアすると、マップに「配線の練習」(疑似物理配線パズル 5問)が出るようになりました';
+  const APP_VER = 'v64';
+  const NOTES = 'Extra 14-1〜14-3 に専用の装置(記録の棚・混ぜるタンク・やり直しの表示)を付けました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
