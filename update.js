@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v56';
-  const NOTES = 'エンディングで、島々が大地にはまる絵が新しくなりました';
+  const APP_VER = 'v57';
+  const NOTES = '不合格のとき「どこがおかしい?」で、電気が止まった接点を教えてくれるようになりました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
