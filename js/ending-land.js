@@ -19,12 +19,13 @@
     },
     tall:{
       img:'land_tall.webp', w:768, h:1376,
-      tower:[383, 680, 210],
-      size:120,
+      // 島がはまった後の絵(Gemini)。島 1〜12 はその絵の中の同じ建物の位置
+      tower:[383, 640, 230],
+      size:110,
       spots:[
-        [383, 405], [530, 465], [645, 580], [200, 470],
-        [670, 745], [100, 735], [400, 1040], [540, 890],
-        [212, 895], [110, 575], [610, 365], [640, 1060],
+        [170, 1170], [100, 700], [155, 630], [220, 800],
+        [370, 870], [190, 960], [635, 660], [490, 520],
+        [630, 1020], [590, 575], [540, 810], [400, 1090],
       ],
     },
   };
@@ -86,6 +87,8 @@
     // 下りた島は、岩の先がくぼみにはまるよう少し上にずらす
     '.end-wrap.st2 .end-isle,.end-wrap.st2 .end-tower{transform:translate(-50%,-68%)}',
     '.end-wrap.st2 .end-tower{transition:left 4s ease,top 4s ease,width 4s ease}',
+    // はまったら島は消え、大地の絵の中の島(同じ場所に描かれている)に入れかわる
+    '.end-wrap.st3 .end-isle,.end-wrap.st3 .end-tower{opacity:0;transition:opacity 2.5s ease}',
   ].join('\n');
   document.head.appendChild(css);
 })();

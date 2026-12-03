@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v55';
-  const NOTES = '最後のエリア13「天空の大制御塔」が開きました。ボスを倒すとエンディングです';
+  const APP_VER = 'v56';
+  const NOTES = 'エンディングで、島々が大地にはまる絵が新しくなりました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
