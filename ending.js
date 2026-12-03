@@ -16,7 +16,7 @@
   // 1 ページを見せる時間(ミリ秒)
   const PAGE_MS = 6000;
 
-  const PAGES = [
+  const BASE_PAGES = [
     '天空の大制御塔に、電気が戻った。止まっていた塔が、もう一度動き出す。',
     '塔の画面に「原点復帰」の文字。塔が島々の電気を少しずつ地面へ流しはじめると、島々は塔のまわりへ集まってくる。',
     '反発する電気がぬけて、島々はそろってゆっくり下りていく。雷の夜に割れた大地が、もとの場所へ帰っていくんだ。',
@@ -67,6 +67,8 @@
     if(window.SFX){
       SFX.play('power');
     }
+    // 島の人たちの声(islanders.js)を、お礼のページの前に入れる
+    const PAGES = BASE_PAGES.slice(0, -1).concat(window.END_VOICES || [], BASE_PAGES.slice(-1));
     let i = 0;
     let timer = 0;
     const talk = d.querySelector('.end-talk');

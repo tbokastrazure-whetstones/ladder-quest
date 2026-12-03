@@ -4324,7 +4324,7 @@ function onClear(){
   const T0 = st.boss ? 1.25 : 0;   // ボスは送電の演出のぶん遅らせる
   const ar=AREAS[st.area-1]||{};
   const html=`<div class="pass ${st.boss?'boss':''}">
-    ${st.boss?`<div class="power"><div class="pw-t">${ic('bolt')} エリア${st.area}「${esc(ar.name||'')}」に送電</div>
+    ${st.boss?`<div class="power"><div class="pw-t">${ic('bolt')} 「${esc(ar.name||'')}」が動いた ― 次の島へ渡れる</div>
       <div class="pw-lamps">${Array.from({length:10},(_,i)=>`<i style="animation-delay:${.08+i*.09}s"></i>`).join('')}</div></div>`:''}
     <div class="pass-head">
       <div class="pass-doc"><small>動作試験 成績</small><b>${esc(st.id)} ${esc(st.title)}</b><span>試験項目 ${P.tests.length}/${P.tests.length} OK</span></div>
@@ -4343,7 +4343,7 @@ function onClear(){
     <div class="acts">
       <button class="btn" data-m="close">このステージに残る</button>
       ${st.boss
-        ? `${next?`<button class="btn" data-m="next">次のステージへ</button>`:''}<button class="btn primary" data-m="map">${ic('map')} マップで送電を見る</button>`
+        ? `${next?`<button class="btn" data-m="next">次のステージへ</button>`:''}<button class="btn primary" data-m="map">${ic('map')} マップで次の島を見る</button>`
         : `<button class="btn" data-m="map">マップへ</button>${next?`<button class="btn primary" data-m="next">次のステージへ</button>`:''}`}
     </div>`;
   openModal(html, t=>{
@@ -4545,7 +4545,7 @@ function boot(){
    2026-11-24 から、新しく書く部分は js/ フォルダに分けて置く(1ファイルを数百行までにするため)。
    作業用の ladder_game.html から開いたときは ladder-app/js/ を、公開版(index.html)では js/ を読む */
 const JS_BASE = /ladder_game\.html$/i.test(location.pathname) ? 'ladder-app/js/' : 'js/';
-const EXTRA_JS = ['ext-instr.js', 'area6.js', 'demo.js', 'mission.js', 'mem.js', 'mobile.js', 'lesson.js', 'pin.js', 'practice.js', 'usability.js', 'bridge.js', 'story.js', 'wrap.js', 'num-instr.js', 'num-panel.js', 'area7.js', 'chara.js', 'mitsu.js', 'mode.js', 'ux.js', 'stages2.js', 'stages3.js', 'num-ops.js', 'area8.js', 'area8-boss.js', 'area9.js', 'area9-boss.js', 'area9-exam.js', 'area10.js', 'area10-boss.js', 'jam.js', 'area11.js', 'area11-boss.js','area12.js','area12-boss.js','area13.js','area13-boss.js', 'circuit-intro.js', 'beginner.js', 'terms-like.js', 'update.js', 'bgm-tracks.js', 'bgm.js', 'title-sky.js', 'area-art.js', 'timelimit.js', 'input-fix.js', 'story-end.js','ending.js','ending-land.js','fail-why.js'];
+const EXTRA_JS = ['ext-instr.js', 'area6.js', 'demo.js', 'mission.js', 'mem.js', 'mobile.js', 'lesson.js', 'pin.js', 'practice.js', 'usability.js', 'bridge.js', 'story.js', 'wrap.js', 'num-instr.js', 'num-panel.js', 'area7.js', 'chara.js', 'mitsu.js', 'mode.js', 'ux.js', 'stages2.js', 'stages3.js', 'num-ops.js', 'area8.js', 'area8-boss.js', 'area9.js', 'area9-boss.js', 'area9-exam.js', 'area10.js', 'area10-boss.js', 'jam.js', 'area11.js', 'area11-boss.js','area12.js','area12-boss.js','area13.js','area13-boss.js','stages-1kyu.js','islanders.js','chapter.js', 'circuit-intro.js', 'beginner.js', 'terms-like.js', 'update.js', 'bgm-tracks.js', 'bgm.js', 'title-sky.js', 'area-art.js', 'timelimit.js', 'input-fix.js', 'story-end.js','ending.js','ending-land.js','fail-why.js'];
 
 function loadScript(src){
   return new Promise(resolve=>{
