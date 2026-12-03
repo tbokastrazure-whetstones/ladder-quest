@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v60';
-  const NOTES = '3級・2級の区切りで、章のおわりと次の章のはじまりが見られるように。ボスを倒すと次の島へ渡れる形にしました';
+  const APP_VER = 'v61';
+  const NOTES = '3級をクリアすると、マップに「配線の練習」(疑似物理配線パズル 5問)が出るようになりました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
