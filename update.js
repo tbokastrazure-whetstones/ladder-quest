@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v64';
-  const NOTES = 'Extra 14-1〜14-3 に専用の装置(記録の棚・混ぜるタンク・やり直しの表示)を付けました';
+  const APP_VER = 'v65';
+  const NOTES = 'エリア1〜5:操作盤を触ると、できた条件に ✓ がつくようになりました。押していないのに動くと赤で知らせます';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
