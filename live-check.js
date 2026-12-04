@@ -76,6 +76,8 @@
         done:false,
       })),
       seen:new Set(),
+      prev:{},
+      next:{},
       touched:false,
       miss:0,
       idleBad:0,
@@ -123,6 +125,7 @@
     const st = LC.st;
     const sh = LC.sh;
     // お手本も同じ入力で動かす(センサは自分の装置の位置で決まる)
+    // 数字スイッチ(inputs.DSW)も入力といっしょに写る
     Object.assign(sh.inputs, G.plc.inputs);
     if(LC.sph){
       physSensors(st, LC.sph, sh);
@@ -144,8 +147,10 @@
             LC.seen.add(c.k + '=' + c.v);
           }
         });
+        (sub.r.press || []).forEach(p=>notePress(p));
       });
     });
+    savePrev();
 
     LC.rows.forEach((row, i)=>{
       if(row.done){
@@ -162,6 +167,33 @@
 
     checkIdle(dt);
     checkReady();
+  }
+
+  /* ---------- press:「表示が X のときに押した」 ----------
+     press:['I0.5 DPL=27'] = I0.5 が OFF→ON になった瞬間、その直前に DPL=27 だった */
+
+  function pressParts(p){
+    const parts = String(p).trim().split(/\s+/);
+    return {inp:parts[0], cond:parseCond(parts.slice(1).join(' '))};
+  }
+
+  function notePress(p){
+    const {inp, cond} = pressParts(p);
+    const before = LC.prev[p];
+    const now = readKey(G.plc, inp) === 1;
+    if(now && before && !before.inp && before.cond){
+      LC.seen.add('press:' + p);
+    }
+    LC.next[p] = {inp:now, cond:holds(G.plc, cond)};
+  }
+
+  function savePrev(){
+    LC.prev = LC.next;
+    LC.next = {};
+  }
+
+  function pressOK(sub){
+    return (sub.r.press || []).every(p=>LC.seen.has('press:' + p));
   }
 
   function stepSub(sub, dt, match, prevDone){
@@ -181,7 +213,7 @@
     }
     const wasOK = sub.was.every(c=>LC.seen.has(c.k + '=' + c.v));
     const seqOK = !sub.r.seq || prevDone;
-    if(sub.dirty || !match || !wasOK || !seqOK || !holds(G.plc, sub.t)){
+    if(sub.dirty || !match || !wasOK || !seqOK || !pressOK(sub) || !holds(G.plc, sub.t)){
       resetHold(sub);
       return;
     }

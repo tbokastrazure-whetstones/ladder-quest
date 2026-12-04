@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v65';
-  const NOTES = 'エリア1〜5:操作盤を触ると、できた条件に ✓ がつくようになりました。押していないのに動くと赤で知らせます';
+  const APP_VER = 'v66';
+  const NOTES = '操作盤を触ると、できた条件に ✓ がつく仕組みを、エリア6〜9(数・カウンタ・工程)にも広げました';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
