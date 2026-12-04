@@ -78,6 +78,7 @@
       seen:new Set(),
       prev:{},
       next:{},
+      shortSt:{},
       touched:false,
       miss:0,
       idleBad:0,
@@ -148,6 +149,9 @@
           }
         });
         (sub.r.press || []).forEach(p=>notePress(p));
+        if(sub.r.short){
+          noteShort(sub.r.short);
+        }
       });
     });
     savePrev();
@@ -196,6 +200,34 @@
     return (sub.r.press || []).every(p=>LC.seen.has('press:' + p));
   }
 
+  /* ---------- short:'I0.7' = 0.5秒より短く押して離したばかり(1秒以内) ---------- */
+
+  const SHORT_MS = 500;
+  const SHORT_KEEP_MS = 1000;
+
+  function noteShort(inp){
+    const now = readKey(G.plc, inp) === 1;
+    const t = G.plc.time || 0;
+    const st = LC.shortSt[inp] || {on:false, from:0, at:-1e9};
+    if(now && !st.on){
+      st.from = t;
+    }
+    if(!now && st.on && t - st.from < SHORT_MS){
+      st.at = t;
+    }
+    st.on = now;
+    LC.shortSt[inp] = st;
+  }
+
+  function shortOK(sub){
+    const inp = sub.r.short;
+    if(!inp){
+      return true;
+    }
+    const st = LC.shortSt[inp];
+    return !!st && !st.on && (G.plc.time || 0) - st.at <= SHORT_KEEP_MS;
+  }
+
   function stepSub(sub, dt, match, prevDone){
     const wOK = sub.r.idle ? !LC.touched : holds(G.plc, sub.w);
     if(!wOK){
@@ -213,7 +245,7 @@
     }
     const wasOK = sub.was.every(c=>LC.seen.has(c.k + '=' + c.v));
     const seqOK = !sub.r.seq || prevDone;
-    if(sub.dirty || !match || !wasOK || !seqOK || !pressOK(sub) || !holds(G.plc, sub.t)){
+    if(sub.dirty || !match || !wasOK || !seqOK || !pressOK(sub) || !shortOK(sub) || !holds(G.plc, sub.t)){
       resetHold(sub);
       return;
     }
