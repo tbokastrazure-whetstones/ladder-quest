@@ -34,6 +34,10 @@
   }
 
   function readKey(plc, k){
+    // 電源:停電中は inputs.PWR が false(power.js)
+    if(k === 'PWR'){
+      return plc.inputs && plc.inputs.PWR === false ? 0 : 1;
+    }
     if(/^(DSW|DPL|D\d+|C\d+)$/.test(k) && plc.val){
       return plc.val(k);
     }

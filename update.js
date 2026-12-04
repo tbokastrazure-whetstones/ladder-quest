@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v67';
-  const NOTES = '操作盤を触ると、できた条件に ✓ がつく仕組みを、1級のエリア10〜13にも広げました';
+  const APP_VER = 'v68';
+  const NOTES = '操作盤を触ると、できた条件に ✓ がつく仕組みを、Extra のエリア14 にも広げました(これで全エリア)';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){
