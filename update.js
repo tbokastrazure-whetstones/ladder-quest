@@ -7,8 +7,8 @@
 (function(){
   'use strict';
 
-  const APP_VER = 'v68';
-  const NOTES = '操作盤を触ると、できた条件に ✓ がつく仕組みを、Extra のエリア14 にも広げました(これで全エリア)';
+  const APP_VER = 'v70';
+  const NOTES = '全クリ後の Extra は、新しい物語「第二部 地下工区」になりました。最初の階は B1 搬入口の仕分け場です';
   const KEY = 'ladderQuest_ver';
 
   function lastVer(){

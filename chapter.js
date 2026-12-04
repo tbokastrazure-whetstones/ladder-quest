@@ -143,6 +143,8 @@
     play(d, pages, ()=>showChapterStart(d, ch.next));
   }
   window.showChapterEnd = showChapterEnd;
+  // 第二部のプロローグ(part2.js)でも同じページ送りを使う
+  window.CHAPTER_PLAY = play;
 
   // 次の章のはじまり:暗い幕に章の名前、そのあと物語
   function showChapterStart(d, nx){
